@@ -1,3 +1,4 @@
+import "dotenv/config"
 import {
   S3Client,
   PutObjectCommand,
@@ -5,14 +6,13 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
-
 export const s3 = new S3Client({
   region: 'auto',
-  endpoint: process.env.CLOUDFLARE_R2_URL as string,
+  endpoint: process.env.CLOUDFLARE_R2_URL!,
   credentials: {
-    accessKeyId: process.env.CLOUDFLARE_R2_ACCESS_ID as string,
+    accessKeyId: process.env.CLOUDFLARE_R2_ACCESS_ID!,
     secretAccessKey:
-      process.env.CLOUDFLARE_R2_ACCESS_SECRET as string,
+      process.env.CLOUDFLARE_R2_SECRET_KEY!,
   },
 })
 
